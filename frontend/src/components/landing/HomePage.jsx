@@ -18,7 +18,16 @@ import {
   ScanLine,
   FileText,
   Workflow,
+  ArrowDown,
+  MessageSquareText,
+  RotateCcw,
 } from "lucide-react";
+
+import rithwikLogo from "../../assets/images/Rithwik_logo.jpg"; // update path if needed
+
+/* =========================================
+   CORE FEATURES
+========================================= */
 
 const features = [
   {
@@ -59,13 +68,33 @@ const features = [
   },
 ];
 
-const workflow = [
-  { icon: FileUp, title: "Submission" },
-  { icon: ClipboardCheck, title: "Review" },
-  { icon: BadgeCheck, title: "Approval" },
-  { icon: GitBranch, title: "Revision" },
-  { icon: FileCheck2, title: "Release" },
-];
+/* =========================================
+   WORKFLOW NODE COMPONENT
+========================================= */
+
+function WorkflowNode({
+  icon: Icon,
+  step,
+  title,
+  description,
+  variant = "",
+}) {
+  return (
+    <div className={`dms-tree-node ${variant}`}>
+      <div className="dms-tree-icon">
+        <Icon size={23} />
+      </div>
+
+      <div className="dms-tree-content">
+        {step && <span>{step}</span>}
+
+        <h3>{title}</h3>
+
+        <p>{description}</p>
+      </div>
+    </div>
+  );
+}
 
 /* =========================================
    ENGINEERING BLUEPRINT
@@ -75,6 +104,7 @@ function EngineeringBlueprint() {
   return (
     <div className="dms-hero-visual">
       <div className="dms-blueprint">
+
         <div className="dms-blueprint-top">
           <div className="dms-blueprint-title">
             <DraftingCompass size={20} />
@@ -88,6 +118,7 @@ function EngineeringBlueprint() {
         </div>
 
         <div className="dms-drawing-area">
+
           <svg
             viewBox="0 0 500 360"
             className="dms-drawing"
@@ -123,6 +154,7 @@ function EngineeringBlueprint() {
                   stopColor="#42b7f5"
                   stopOpacity="0.25"
                 />
+
                 <stop
                   offset="100%"
                   stopColor="#1a70ba"
@@ -135,6 +167,7 @@ function EngineeringBlueprint() {
                   stdDeviation="2"
                   result="blur"
                 />
+
                 <feMerge>
                   <feMergeNode in="blur" />
                   <feMergeNode in="SourceGraphic" />
@@ -149,6 +182,7 @@ function EngineeringBlueprint() {
             />
 
             {/* Ground grid */}
+
             <g
               stroke="#80cfff"
               strokeWidth="1"
@@ -167,6 +201,7 @@ function EngineeringBlueprint() {
             </g>
 
             {/* Building structure */}
+
             <g
               stroke="#c0ecff"
               strokeWidth="2"
@@ -176,10 +211,12 @@ function EngineeringBlueprint() {
                 d="M110 100 L290 145 L405 85 L225 40 Z"
                 fill="url(#buildingFill)"
               />
+
               <path
                 d="M110 100 L290 145 L290 285 L110 240 Z"
                 fill="url(#buildingFill)"
               />
+
               <path
                 d="M290 145 L405 85 L405 225 L290 285 Z"
                 fill="url(#buildingFill)"
@@ -187,6 +224,7 @@ function EngineeringBlueprint() {
             </g>
 
             {/* Roof details */}
+
             <g
               stroke="#a8e5ff"
               strokeWidth="1.4"
@@ -197,6 +235,7 @@ function EngineeringBlueprint() {
               <path d="M215 125 L330 65" />
               <path d="M150 80 L330 125" />
               <path d="M190 60 L370 105" />
+
               <path
                 d="M185 80 L250 96 L290 75 L225 59 Z"
                 fill="#247db5"
@@ -205,6 +244,7 @@ function EngineeringBlueprint() {
             </g>
 
             {/* Front elevation */}
+
             <g stroke="#a8e5ff" strokeWidth="1.7">
               <path d="M110 135 L290 180" />
               <path d="M110 170 L290 215" />
@@ -215,6 +255,7 @@ function EngineeringBlueprint() {
             </g>
 
             {/* Side elevation */}
+
             <g stroke="#a8e5ff" strokeWidth="1.7">
               <path d="M290 180 L405 120" />
               <path d="M290 215 L405 155" />
@@ -224,6 +265,7 @@ function EngineeringBlueprint() {
             </g>
 
             {/* Front windows */}
+
             <g
               stroke="#d4f3ff"
               strokeWidth="1.3"
@@ -234,10 +276,12 @@ function EngineeringBlueprint() {
               <path d="M163 122 L192 129 L192 149 L163 142 Z" />
               <path d="M208 133 L237 140 L237 160 L208 153 Z" />
               <path d="M253 145 L282 152 L282 172 L253 165 Z" />
+
               <path d="M118 146 L147 153 L147 173 L118 166 Z" />
               <path d="M163 157 L192 164 L192 184 L163 177 Z" />
               <path d="M208 168 L237 175 L237 195 L208 188 Z" />
               <path d="M253 180 L282 187 L282 207 L253 200 Z" />
+
               <path d="M118 181 L147 188 L147 208 L118 201 Z" />
               <path d="M163 192 L192 199 L192 219 L163 212 Z" />
               <path d="M208 203 L237 210 L237 230 L208 223 Z" />
@@ -245,6 +289,7 @@ function EngineeringBlueprint() {
             </g>
 
             {/* Side windows */}
+
             <g
               stroke="#d4f3ff"
               strokeWidth="1.3"
@@ -254,15 +299,18 @@ function EngineeringBlueprint() {
               <path d="M299 150 L320 139 L320 159 L299 170 Z" />
               <path d="M337 130 L358 119 L358 139 L337 150 Z" />
               <path d="M375 110 L396 99 L396 119 L375 130 Z" />
+
               <path d="M299 185 L320 174 L320 194 L299 205 Z" />
               <path d="M337 165 L358 154 L358 174 L337 185 Z" />
               <path d="M375 145 L396 134 L396 154 L375 165 Z" />
+
               <path d="M299 220 L320 209 L320 229 L299 240 Z" />
               <path d="M337 200 L358 189 L358 209 L337 220 Z" />
               <path d="M375 180 L396 169 L396 189 L375 200 Z" />
             </g>
 
             {/* Dimension lines */}
+
             <g
               stroke="#f5c35b"
               strokeWidth="1.3"
@@ -303,6 +351,7 @@ function EngineeringBlueprint() {
             </g>
 
             {/* Technical reference lines */}
+
             <g
               stroke="#8bd8ff"
               strokeWidth="1"
@@ -335,6 +384,7 @@ function EngineeringBlueprint() {
           </svg>
 
           <div className="dms-scan-line" />
+
         </div>
 
         <div className="dms-blueprint-bottom">
@@ -353,6 +403,7 @@ function EngineeringBlueprint() {
             <strong>CIVIL</strong>
           </div>
         </div>
+
       </div>
 
       <div className="dms-floating-card dms-floating-top">
@@ -376,7 +427,147 @@ function EngineeringBlueprint() {
           <span>Drawing Lifecycle</span>
         </div>
       </div>
+
     </div>
+  );
+}
+
+/* =========================================
+   DRAWING WORKFLOW TREE
+========================================= */
+
+function DrawingWorkflow() {
+  return (
+    <section
+      id="workflow"
+      className="dms-workflow-tree-section"
+    >
+      <div className="dms-container">
+
+        <div className="dms-section-heading">
+          <span className="dms-tag">
+            <Workflow size={16} />
+            DRAWING LIFECYCLE
+          </span>
+
+          <h2>Drawing Workflow</h2>
+
+          <p>
+            A structured engineering drawing lifecycle,
+            from initial submission to final release.
+          </p>
+        </div>
+
+        <div className="dms-tree">
+
+          {/* STEP 01 */}
+
+          <WorkflowNode
+            icon={FileUp}
+            step="STEP 01"
+            title="Drawing Submission"
+            description="Upload engineering drawings"
+          />
+
+          <div className="dms-tree-connector">
+            <ArrowDown size={18} />
+          </div>
+
+          {/* STEP 02 */}
+
+          <WorkflowNode
+            icon={ClipboardCheck}
+            step="STEP 02"
+            title="Technical Review"
+            description="Review and verify drawing details"
+          />
+
+          <div className="dms-tree-connector">
+            <ArrowDown size={18} />
+          </div>
+
+          {/* STEP 03 */}
+
+          <div className="dms-tree-decision">
+            <BadgeCheck size={22} />
+            <strong>Review Decision</strong>
+          </div>
+
+          {/* BRANCH CONNECTORS */}
+
+          <div className="dms-tree-branches">
+            <div className="dms-tree-branch-line" />
+          </div>
+
+          {/* APPROVAL AND REVISION BRANCHES */}
+
+          <div className="dms-tree-branch-grid">
+
+            {/* APPROVED BRANCH */}
+
+            <div className="dms-tree-branch">
+
+              <div className="dms-tree-branch-label">
+                APPROVED
+              </div>
+
+              <WorkflowNode
+                icon={BadgeCheck}
+                title="Drawing Approval"
+                description="Authorize the reviewed drawing"
+              />
+
+              <div className="dms-tree-connector">
+                <ArrowDown size={18} />
+              </div>
+
+              <WorkflowNode
+                icon={FileCheck2}
+                title="Final Release"
+                description="Controlled drawing distribution"
+                variant="dms-tree-release"
+              />
+
+            </div>
+
+            {/* REVISION BRANCH */}
+
+            <div className="dms-tree-branch">
+
+              <div className="dms-tree-branch-label revision">
+                CHANGES REQUIRED
+              </div>
+
+              <WorkflowNode
+                icon={MessageSquareText}
+                title="Review Comments"
+                description="Provide corrections and feedback"
+                variant="dms-tree-revision"
+              />
+
+              <div className="dms-tree-connector">
+                <ArrowDown size={18} />
+              </div>
+
+              <WorkflowNode
+                icon={GitBranch}
+                title="Drawing Revision"
+                description="Update and revise the drawing"
+                variant="dms-tree-revision"
+              />
+
+              <div className="dms-tree-return">
+                <RotateCcw size={16} />
+                Resubmit for technical review
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -411,7 +602,14 @@ export default function HomePage() {
             <a href="#workflow">Workflow</a>
           </nav>
 
-          {/* SMALL NAVBAR LOGIN BUTTON */}
+          {/* ADDED: Rithwik logo in the middle empty space */}
+          <div className="dms-center-logo-wrap">
+            <img
+              src={rithwikLogo}
+              alt="Rithwik - Design | Engineering | Construction | Development"
+              className="dms-center-logo"
+            />
+          </div>
 
           <Link
             to="/login"
@@ -468,7 +666,6 @@ export default function HomePage() {
             </div>
 
             <div className="dms-hero-highlights">
-
               <div>
                 <Layers3 size={19} />
                 <span>Centralized Drawings</span>
@@ -478,8 +675,8 @@ export default function HomePage() {
                 <ShieldCheck size={19} />
                 <span>Controlled Workflow</span>
               </div>
-
             </div>
+
           </div>
 
           <EngineeringBlueprint />
@@ -489,7 +686,10 @@ export default function HomePage() {
 
       {/* ABOUT SECTION */}
 
-      <section id="about" className="dms-section dms-about">
+      <section
+        id="about"
+        className="dms-section dms-about"
+      >
         <div className="dms-container">
           <div className="dms-about-grid">
 
@@ -530,7 +730,6 @@ export default function HomePage() {
               </p>
 
               <div className="dms-about-points">
-
                 <span>
                   <CheckCircle2 size={17} />
                   Centralized repository
@@ -545,8 +744,8 @@ export default function HomePage() {
                   <CheckCircle2 size={17} />
                   Approval tracking
                 </span>
-
               </div>
+
             </div>
 
           </div>
@@ -588,6 +787,7 @@ export default function HomePage() {
                   </div>
 
                   <h3>{title}</h3>
+
                   <p>{description}</p>
 
                 </article>
@@ -598,54 +798,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* WORKFLOW SECTION */}
+      {/* UPDATED TREE WORKFLOW */}
 
-      <section
-        id="workflow"
-        className="dms-section dms-about"
-      >
-        <div className="dms-container">
-
-          <div className="dms-section-heading">
-
-            <span className="dms-tag">
-              <Workflow size={16} />
-              DRAWING LIFECYCLE
-            </span>
-
-            <h2>Drawing Workflow</h2>
-
-            <p>
-              From initial submission to final drawing release.
-            </p>
-
-          </div>
-
-          <div className="dms-workflow">
-
-            {workflow.map(
-              ({ icon: Icon, title }, index) => (
-                <div
-                  key={title}
-                  className="dms-stage"
-                >
-                  <div className="dms-stage-number">
-                    0{index + 1}
-                  </div>
-
-                  <div className="dms-stage-icon">
-                    <Icon size={25} />
-                  </div>
-
-                  <strong>{title}</strong>
-
-                </div>
-              )
-            )}
-
-          </div>
-        </div>
-      </section>
+      <DrawingWorkflow />
 
       {/* CALL TO ACTION */}
 
