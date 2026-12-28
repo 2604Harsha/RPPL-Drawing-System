@@ -1,0 +1,677 @@
+/* =========================================
+   RPPL DMS — LOGIN PAGE
+   BLUEPRINT BLUE + GOLD
+========================================= */
+
+.dms-auth-page,
+.dms-auth-page * {
+  box-sizing: border-box;
+}
+
+.dms-auth-page {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
+
+  font-family: "Inter", "Segoe UI", sans-serif;
+  color: #eef7ff;
+
+  background-color: #155b96;
+
+  background-image:
+    linear-gradient(
+      rgba(177, 222, 255, 0.09) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(177, 222, 255, 0.09) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      120deg,
+      #164b7c 0%,
+      #1768a6 55%,
+      #1688bf 100%
+    );
+
+  background-size:
+    32px 32px,
+    32px 32px,
+    100% 100%;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.dms-auth-header {
+  width: 100%;
+  flex-shrink: 0;
+
+  background: rgba(19, 75, 125, 0.94);
+  border-bottom: 3px solid #f5c65e;
+}
+
+.dms-auth-nav {
+  width: min(92%, 1250px);
+  min-height: 68px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dms-auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  text-decoration: none;
+  color: #f1f8ff;
+}
+
+.dms-auth-logo {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid #89c8f0;
+  border-radius: 12px;
+  background: #287bb8;
+}
+
+.dms-auth-brand strong {
+  display: block;
+
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.dms-auth-brand span {
+  display: block;
+  margin-top: 4px;
+
+  font-size: 11px;
+  color: #c6e4fa;
+}
+
+.dms-auth-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  padding: 9px 14px;
+
+  border: 1px solid #ffdc8d;
+  border-radius: 8px;
+
+  background: #f8ca68;
+  color: #164675;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: background 0.2s ease;
+}
+
+.dms-auth-home:hover {
+  background: #ffdb89;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.dms-auth-main {
+  flex: 1;
+
+  width: min(92%, 1250px);
+  margin: 0 auto;
+  padding: 28px 0;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  align-items: center;
+  gap: clamp(32px, 6vw, 90px);
+}
+
+/* =========================================
+   LEFT SIDE — INTRODUCTION
+========================================= */
+
+.dms-auth-info {
+  width: 100%;
+  min-width: 0;
+  max-width: 650px;
+}
+
+.dms-auth-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 13px;
+
+  border: 1px solid rgba(183, 225, 255, 0.5);
+  border-radius: 24px;
+
+  background: rgba(113, 191, 240, 0.12);
+  color: #d8efff;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.dms-auth-info h1 {
+  margin: 16px 0 12px;
+
+  font-size: clamp(36px, 4vw, 60px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+
+  color: #f4f9ff;
+}
+
+.dms-auth-info h1 span {
+  color: #ffd477;
+}
+
+.dms-auth-description {
+  max-width: 620px;
+  margin: 0 0 22px;
+
+  color: #d6ebfc;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   LEFT SIDE — FEATURE CARDS
+========================================= */
+
+.dms-auth-services {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.dms-service-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 13px 16px;
+
+  border: 1px solid rgba(190, 226, 255, 0.35);
+  border-radius: 12px;
+
+  background: rgba(155, 213, 255, 0.12);
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.dms-service-item:hover {
+  background: rgba(155, 213, 255, 0.22);
+  transform: translateX(3px);
+}
+
+.dms-service-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(255, 212, 119, 0.3);
+  border-radius: 11px;
+
+  background: rgba(255, 212, 119, 0.15);
+  color: #ffd477;
+}
+
+.dms-service-content {
+  min-width: 0;
+}
+
+.dms-service-item h3 {
+  margin: 0 0 4px;
+
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.dms-service-item p {
+  margin: 0;
+
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d6ebfc;
+}
+
+/* =========================================
+   RIGHT SIDE — LOGIN CARD
+========================================= */
+
+.dms-auth-card {
+  width: 100%;
+  min-width: 0;
+
+  padding: 30px;
+
+  border: 1px solid #b4d3ec;
+  border-radius: 20px;
+
+  background: #f0f7fe;
+  color: #164675;
+
+  box-shadow:
+    0 20px 55px rgba(14, 63, 108, 0.25),
+    0 4px 12px rgba(14, 63, 108, 0.12);
+}
+
+.dms-auth-card-icon {
+  width: 54px;
+  height: 54px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid #b5d4ed;
+  border-radius: 15px;
+
+  background: #d9ebfb;
+  color: #216cac;
+
+  margin-bottom: 18px;
+}
+
+.dms-auth-card h2 {
+  margin: 0 0 8px;
+
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1.2;
+  color: #164675;
+}
+
+.dms-auth-subtitle {
+  margin: 0 0 22px;
+
+  font-size: 14px;
+  line-height: 1.5;
+  color: #52708c;
+}
+
+/* =========================================
+   LOGIN FORM
+========================================= */
+
+.dms-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.dms-auth-form label {
+  color: #234c73;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dms-auth-form input {
+  width: 100%;
+  height: 44px;
+  padding: 0 13px;
+
+  border: 1px solid #b4cce2;
+  border-radius: 9px;
+
+  background: #e4effa;
+  color: #164675;
+
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.dms-auth-form input::placeholder {
+  color: #71879b;
+}
+
+.dms-auth-form input:focus {
+  border-color: #287ac4;
+  box-shadow: 0 0 0 3px rgba(40, 122, 196, 0.15);
+}
+
+.dms-auth-form input + label {
+  margin-top: 5px;
+}
+
+/* =========================================
+   SMALL LOGIN BUTTON
+========================================= */
+
+.dms-auth-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  align-self: flex-start;
+
+  width: 110px;
+  height: 38px;
+  margin-top: 10px;
+  padding: 0 14px;
+
+  border: 1px solid #e4b54e;
+  border-radius: 8px;
+
+  background: linear-gradient(
+    135deg,
+    #ffdb87,
+    #f5bd4e
+  );
+
+  color: #164675;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.dms-auth-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(184, 135, 38, 0.25);
+}
+
+.dms-auth-submit:focus-visible,
+.dms-auth-home:focus-visible,
+.dms-auth-brand:focus-visible {
+  outline: 3px solid #ffd477;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   SECURITY INFORMATION
+========================================= */
+
+.dms-auth-security {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-top: 20px;
+  padding-top: 14px;
+
+  border-top: 1px solid #c6d9eb;
+
+  color: #52708c;
+  font-size: 12px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.dms-auth-footer {
+  flex-shrink: 0;
+
+  padding: 12px 20px;
+
+  border-top: 1px solid rgba(190, 226, 255, 0.25);
+
+  text-align: center;
+  color: #cce5f9;
+  font-size: 12px;
+}
+
+/* =========================================
+   LAPTOP — COMPACT SCREEN HEIGHT
+========================================= */
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .dms-auth-nav {
+    min-height: 58px;
+  }
+
+  .dms-auth-main {
+    padding: 16px 0;
+  }
+
+  .dms-auth-info h1 {
+    font-size: clamp(34px, 3.5vw, 48px);
+    margin: 10px 0;
+  }
+
+  .dms-auth-description {
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+
+  .dms-auth-services {
+    gap: 8px;
+  }
+
+  .dms-service-item {
+    padding: 9px 14px;
+    gap: 12px;
+  }
+
+  .dms-service-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .dms-service-item h3 {
+    font-size: 14px;
+  }
+
+  .dms-service-item p {
+    font-size: 12px;
+  }
+
+  .dms-auth-card {
+    padding: 24px;
+  }
+
+  .dms-auth-footer {
+    padding: 8px 16px;
+  }
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (min-width: 681px) and (max-width: 900px) {
+  .dms-auth-main {
+    width: calc(100% - 40px);
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+    padding: 20px 0;
+  }
+
+  .dms-auth-card {
+    padding: 22px;
+  }
+
+  .dms-auth-info h1 {
+    font-size: 32px;
+  }
+
+  .dms-auth-tag {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+
+  .dms-auth-description {
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+
+  .dms-service-item {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .dms-service-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .dms-service-item h3 {
+    font-size: 13px;
+  }
+
+  .dms-service-item p {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   MOBILE PHONES
+   Login first, information below
+========================================= */
+
+@media (max-width: 680px) {
+  .dms-auth-nav {
+    width: calc(100% - 28px);
+    min-height: 60px;
+    gap: 8px;
+  }
+
+  .dms-auth-brand {
+    gap: 8px;
+  }
+
+  .dms-auth-brand strong {
+    font-size: 18px;
+  }
+
+  .dms-auth-brand span {
+    font-size: 9px;
+  }
+
+  .dms-auth-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+
+  .dms-auth-logo svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .dms-auth-home {
+    padding: 7px 9px;
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .dms-auth-main {
+    width: calc(100% - 32px);
+    max-width: 440px;
+
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 16px 0;
+  }
+
+  .dms-auth-card {
+    grid-row: 1;
+    padding: 22px;
+  }
+
+  .dms-auth-card h2 {
+    font-size: 24px;
+  }
+
+  .dms-auth-form input {
+    font-size: 16px;
+  }
+
+  .dms-auth-info {
+    grid-row: 2;
+  }
+
+  .dms-auth-info h1 {
+    font-size: 27px;
+    margin: 10px 0;
+  }
+
+  .dms-auth-tag {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+
+  .dms-auth-description {
+    font-size: 13px;
+    margin-bottom: 0;
+  }
+
+  /* Keep the mobile login screen compact */
+  .dms-auth-services {
+    display: none;
+  }
+
+  .dms-auth-footer {
+    font-size: 10px;
+    padding: 8px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE PHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .dms-auth-brand span {
+    display: none;
+  }
+
+  .dms-auth-card {
+    padding: 18px;
+  }
+
+  .dms-auth-info h1 {
+    font-size: 24px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .dms-service-item,
+  .dms-auth-submit,
+  .dms-auth-home {
+    transition: none;
+  }
+}
