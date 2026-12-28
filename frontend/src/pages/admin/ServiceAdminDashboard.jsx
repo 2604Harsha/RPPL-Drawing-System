@@ -28,7 +28,7 @@ import {
   createUser,
 } from "../../services/adminService";
 
-import "../../styles/serviceAdminDashboard.css";
+import "../../styles/ServiceAdminDashboard.css";
 
 const navItems = [
   { label: "Dashboard", path: "/dashboard/service_admin", icon: LayoutDashboard },
