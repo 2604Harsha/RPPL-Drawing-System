@@ -610,14 +610,14 @@ export default function HomePage() {
               className="dms-center-logo"
             />
           </div>
-
+{/* 
           <Link
             to="/login"
             className="dms-navbar-login"
           >
             <LogIn size={15} />
             <span>Login</span>
-          </Link>
+          </Link> */}
 
         </div>
       </header>
