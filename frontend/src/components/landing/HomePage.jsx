@@ -1,3 +1,4 @@
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import {
@@ -21,9 +22,19 @@ import {
   ArrowDown,
   MessageSquareText,
   RotateCcw,
+  Zap,
+  Target,
+  History,
+  LockKeyhole,
+  Fingerprint,
+  HelpCircle,
+  ChevronDown,
+  ArrowUp,
 } from "lucide-react";
 
-import rithwikLogo from "../../assets/images/Rithwik_logo.jpg"; // update path if needed
+import rithwikLogo from "../../assets/images/Rithwik_logo.jpg";
+
+import "../../styles/landing.css";
 
 /* =========================================
    CORE FEATURES
@@ -69,6 +80,117 @@ const features = [
 ];
 
 /* =========================================
+   PLATFORM BENEFITS
+========================================= */
+
+const benefits = [
+  {
+    icon: FolderOpen,
+    title: "Centralized Repository",
+    description:
+      "Access engineering drawings from a single centralized platform.",
+  },
+  {
+    icon: Zap,
+    title: "Faster Workflows",
+    description:
+      "Streamline drawing submissions, technical reviews and approvals.",
+  },
+  {
+    icon: GitBranch,
+    title: "Revision Control",
+    description:
+      "Maintain organized drawing revisions and document versions.",
+  },
+  {
+    icon: History,
+    title: "Complete Traceability",
+    description:
+      "Track drawing activities throughout the document lifecycle.",
+  },
+  {
+    icon: Target,
+    title: "Improved Accuracy",
+    description:
+      "Reduce documentation errors through structured review processes.",
+  },
+  {
+    icon: Workflow,
+    title: "Better Collaboration",
+    description:
+      "Connect engineering teams through coordinated digital workflows.",
+  },
+];
+
+/* =========================================
+   DOCUMENT CONTROL
+========================================= */
+
+const controlPoints = [
+  {
+    icon: LockKeyhole,
+    title: "Access Control",
+    description:
+      "Controlled access to engineering documents.",
+  },
+  {
+    icon: GitBranch,
+    title: "Version Management",
+    description:
+      "Maintain drawing revision history.",
+  },
+  {
+    icon: Fingerprint,
+    title: "Document Traceability",
+    description:
+      "Track drawing activities and changes.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Approval Control",
+    description:
+      "Manage structured drawing approvals.",
+  },
+];
+
+/* =========================================
+   FREQUENTLY ASKED QUESTIONS
+========================================= */
+
+const faqs = [
+  {
+    question: "What is RPPL DMS?",
+    answer:
+      "RPPL DMS is a centralized Drawing Management System for managing engineering drawings, technical reviews, approvals and revisions.",
+  },
+  {
+    question: "How do I submit a drawing?",
+    answer:
+      "Log in to RPPL DMS and use the drawing submission option to upload your engineering drawing with the required project and discipline details.",
+  },
+  {
+    question: "How can I track my drawing status?",
+    answer:
+      "You can track the progress of your submitted drawings through the drawing management dashboard.",
+  },
+  {
+    question: "Can I submit a revised drawing?",
+    answer:
+      "Revised drawings can be submitted through the revision workflow, subject to your access permissions.",
+  },
+  {
+    question: "What happens if a drawing requires changes?",
+    answer:
+      "Review comments are provided, and the drawing can be revised and resubmitted for technical review.",
+  },
+  {
+    question: "How can I access RPPL DMS?",
+    answer:
+      "Select Login to DMS and sign in using your authorized credentials.",
+  },
+];
+
+/* =========================================
    WORKFLOW NODE COMPONENT
 ========================================= */
 
@@ -104,7 +226,6 @@ function EngineeringBlueprint() {
   return (
     <div className="dms-hero-visual">
       <div className="dms-blueprint">
-
         <div className="dms-blueprint-top">
           <div className="dms-blueprint-title">
             <DraftingCompass size={20} />
@@ -118,12 +239,12 @@ function EngineeringBlueprint() {
         </div>
 
         <div className="dms-drawing-area">
-
           <svg
             viewBox="0 0 500 360"
             className="dms-drawing"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
+            role="img"
             aria-label="Architectural building blueprint"
           >
             <defs>
@@ -319,9 +440,11 @@ function EngineeringBlueprint() {
               <path d="M90 100 V240" />
               <path d="M82 100 H102" />
               <path d="M82 240 H102" />
+
               <path d="M110 260 L290 305" />
               <path d="M105 251 L115 270" />
               <path d="M285 295 L295 315" />
+
               <path d="M305 302 L420 242" />
               <path d="M300 292 L310 312" />
               <path d="M415 232 L425 252" />
@@ -384,7 +507,6 @@ function EngineeringBlueprint() {
           </svg>
 
           <div className="dms-scan-line" />
-
         </div>
 
         <div className="dms-blueprint-bottom">
@@ -403,7 +525,6 @@ function EngineeringBlueprint() {
             <strong>CIVIL</strong>
           </div>
         </div>
-
       </div>
 
       <div className="dms-floating-card dms-floating-top">
@@ -427,13 +548,12 @@ function EngineeringBlueprint() {
           <span>Drawing Lifecycle</span>
         </div>
       </div>
-
     </div>
   );
 }
 
 /* =========================================
-   DRAWING WORKFLOW TREE
+   DRAWING WORKFLOW
 ========================================= */
 
 function DrawingWorkflow() {
@@ -443,7 +563,6 @@ function DrawingWorkflow() {
       className="dms-workflow-tree-section"
     >
       <div className="dms-container">
-
         <div className="dms-section-heading">
           <span className="dms-tag">
             <Workflow size={16} />
@@ -459,9 +578,6 @@ function DrawingWorkflow() {
         </div>
 
         <div className="dms-tree">
-
-          {/* STEP 01 */}
-
           <WorkflowNode
             icon={FileUp}
             step="STEP 01"
@@ -472,8 +588,6 @@ function DrawingWorkflow() {
           <div className="dms-tree-connector">
             <ArrowDown size={18} />
           </div>
-
-          {/* STEP 02 */}
 
           <WorkflowNode
             icon={ClipboardCheck}
@@ -486,27 +600,17 @@ function DrawingWorkflow() {
             <ArrowDown size={18} />
           </div>
 
-          {/* STEP 03 */}
-
           <div className="dms-tree-decision">
             <BadgeCheck size={22} />
             <strong>Review Decision</strong>
           </div>
 
-          {/* BRANCH CONNECTORS */}
-
           <div className="dms-tree-branches">
             <div className="dms-tree-branch-line" />
           </div>
 
-          {/* APPROVAL AND REVISION BRANCHES */}
-
           <div className="dms-tree-branch-grid">
-
-            {/* APPROVED BRANCH */}
-
             <div className="dms-tree-branch">
-
               <div className="dms-tree-branch-label">
                 APPROVED
               </div>
@@ -527,13 +631,9 @@ function DrawingWorkflow() {
                 description="Controlled drawing distribution"
                 variant="dms-tree-release"
               />
-
             </div>
 
-            {/* REVISION BRANCH */}
-
             <div className="dms-tree-branch">
-
               <div className="dms-tree-branch-label revision">
                 CHANGES REQUIRED
               </div>
@@ -560,14 +660,238 @@ function DrawingWorkflow() {
                 <RotateCcw size={16} />
                 Resubmit for technical review
               </div>
-
             </div>
-
           </div>
-
         </div>
       </div>
     </section>
+  );
+}
+
+/* =========================================
+   WHY RPPL DMS
+========================================= */
+
+function WhyRPPLDMS() {
+  return (
+    <section
+      id="benefits"
+      className="dms-section dms-benefits"
+    >
+      <div className="dms-container">
+        <div className="dms-section-heading">
+          <span className="dms-tag">
+            PLATFORM BENEFITS
+          </span>
+
+          <h2>Why RPPL DMS?</h2>
+
+          <p>
+            Built to improve engineering document
+            management, collaboration and operational
+            efficiency.
+          </p>
+        </div>
+
+        <div className="dms-benefits-grid">
+          {benefits.map(
+            ({ icon: Icon, title, description }) => (
+              <article
+                key={title}
+                className="dms-benefit-card"
+              >
+                <div className="dms-benefit-icon">
+                  <Icon size={28} />
+                </div>
+
+                <h3>{title}</h3>
+
+                <p>{description}</p>
+              </article>
+            )
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* =========================================
+   DOCUMENT SECURITY & CONTROL
+========================================= */
+
+function DocumentControl() {
+  return (
+    <section
+      id="control"
+      className="dms-section dms-control-section"
+    >
+      <div className="dms-container">
+        <div className="dms-control-grid">
+          <div className="dms-control-content">
+            <span className="dms-tag">
+              DOCUMENT GOVERNANCE
+            </span>
+
+            <h2>Document Security & Control</h2>
+
+            <p>
+              RPPL DMS supports structured engineering
+              document management through controlled
+              workflows, revision tracking and organized
+              approval processes.
+            </p>
+
+            <p>
+              Maintain consistency, accountability and
+              visibility throughout the engineering
+              drawing lifecycle.
+            </p>
+          </div>
+
+          <div className="dms-control-panel">
+            <div className="dms-control-panel-header">
+              <ShieldCheck size={30} />
+
+              <h3>Document Control</h3>
+            </div>
+
+            <div className="dms-control-list">
+              {controlPoints.map(
+                ({ icon: Icon, title, description }) => (
+                  <div
+                    key={title}
+                    className="dms-control-item"
+                  >
+                    <div className="dms-control-icon">
+                      <Icon size={22} />
+                    </div>
+
+                    <div>
+                      <h4>{title}</h4>
+                      <p>{description}</p>
+                    </div>
+                  </div>
+                )
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* =========================================
+   FREQUENTLY ASKED QUESTIONS
+========================================= */
+
+function DMSFAQ() {
+  const [openIndex, setOpenIndex] = useState(null);
+
+  return (
+    <section
+      id="faq"
+      className="dms-section dms-faq"
+    >
+      <div className="dms-container">
+        <div className="dms-section-heading">
+          <span className="dms-tag">
+            <HelpCircle size={16} />
+            HELP CENTER
+          </span>
+
+          <h2>Frequently Asked Questions</h2>
+
+          <p>
+            Find answers to common questions
+            about RPPL DMS.
+          </p>
+        </div>
+
+        <div className="dms-faq-list">
+          {faqs.map((faq, index) => (
+            <div
+              key={faq.question}
+              className={`dms-faq-item ${
+                openIndex === index ? "is-open" : ""
+              }`}
+            >
+              <button
+                type="button"
+                className="dms-faq-question"
+                aria-expanded={openIndex === index}
+                aria-controls={`dms-faq-answer-${index}`}
+                onClick={() =>
+                  setOpenIndex(
+                    openIndex === index ? null : index
+                  )
+                }
+              >
+                <span>{faq.question}</span>
+
+                <ChevronDown
+                  size={20}
+                  className="dms-faq-chevron"
+                />
+              </button>
+
+              {openIndex === index && (
+                <div
+                  id={`dms-faq-answer-${index}`}
+                  className="dms-faq-answer"
+                >
+                  <p>{faq.answer}</p>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* =========================================
+   BACK TO TOP
+========================================= */
+
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setVisible(window.scrollY > 500);
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <button
+      type="button"
+      className="dms-back-to-top"
+      aria-label="Back to top"
+      title="Back to top"
+      onClick={() =>
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        })
+      }
+    >
+      <ArrowUp size={22} />
+    </button>
   );
 }
 
@@ -595,253 +919,336 @@ export default function HomePage() {
             </div>
           </Link>
 
-          <nav className="dms-nav-links">
+          <nav
+            className="dms-nav-links"
+            aria-label="Main navigation"
+          >
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#features">Features</a>
             <a href="#workflow">Workflow</a>
           </nav>
 
-          {/* ADDED: Rithwik logo in the middle empty space */}
           <div className="dms-center-logo-wrap">
             <img
               src={rithwikLogo}
-              alt="Rithwik - Design | Engineering | Construction | Development"
+              alt="Rithwik - Design, Engineering, Construction and Development"
               className="dms-center-logo"
             />
           </div>
-{/* 
-          <Link
-            to="/login"
-            className="dms-navbar-login"
-          >
-            <LogIn size={15} />
-            <span>Login</span>
-          </Link> */}
 
         </div>
       </header>
 
-      {/* HERO SECTION */}
+      <main>
 
-      <section id="home" className="dms-hero">
-        <div className="dms-container dms-hero-grid">
+        {/* HERO SECTION */}
 
-          <div className="dms-hero-content">
+        <section id="home" className="dms-hero">
+          <div className="dms-container dms-hero-grid">
 
-            <span className="dms-tag">
-              <ScanLine size={16} />
-              ENGINEERING DIGITAL PLATFORM
-            </span>
+            <div className="dms-hero-content">
 
-            <h1>
-              Drawing
-              <span> Management System</span>
-            </h1>
+              <span className="dms-tag">
+                <ScanLine size={16} />
+                ENGINEERING DIGITAL PLATFORM
+              </span>
 
-            <p>
-              A centralized engineering platform for drawing
-              submission, technical review, approval,
-              revision management and project lifecycle
-              tracking.
-            </p>
+              <h1>
+                Drawing
+                <span> Management System</span>
+              </h1>
 
-            <div className="dms-hero-actions">
+              <p>
+                A centralized engineering platform for
+                drawing submission, technical review,
+                approval, revision management and
+                project lifecycle tracking.
+              </p>
+
+              <div className="dms-hero-actions">
+                <Link
+                  to="/login"
+                  className="dms-hero-login"
+                >
+                  Login to DMS
+                  <ArrowRight size={17} />
+                </Link>
+
+                <a
+                  href="#features"
+                  className="dms-outline-btn"
+                >
+                  Explore Features
+                </a>
+              </div>
+
+              <div className="dms-hero-highlights">
+                <div>
+                  <Layers3 size={19} />
+                  <span>Centralized Drawings</span>
+                </div>
+
+                <div>
+                  <ShieldCheck size={19} />
+                  <span>Controlled Workflow</span>
+                </div>
+              </div>
+
+            </div>
+
+            <EngineeringBlueprint />
+
+          </div>
+        </section>
+
+        {/* ABOUT SECTION */}
+
+        <section
+          id="about"
+          className="dms-section dms-about"
+        >
+          <div className="dms-container">
+            <div className="dms-about-grid">
+
+              <div className="dms-about-content">
+
+                <span className="dms-tag">
+                  ABOUT THE SYSTEM
+                </span>
+
+                <h2>About RPPL DMS</h2>
+
+                <p>
+                  The RPPL Drawing Management System
+                  provides a centralized digital platform
+                  for managing engineering drawings,
+                  technical documents and revision-controlled
+                  workflows across projects and departments.
+                </p>
+
+                <p>
+                  It streamlines collaboration between
+                  engineers, reviewers, approvers and
+                  administrators through structured review
+                  and approval processes, comprehensive
+                  revision tracking, document version control
+                  and real-time workflow visibility.
+
+                  The system enhances document accuracy,
+                  accountability, traceability and operational
+                  efficiency throughout the drawing lifecycle.
+                </p>
+
+              </div>
+
+              <div className="dms-about-panel">
+
+                <div className="dms-about-icon">
+                  <Building2 size={38} />
+                </div>
+
+                <h3>Engineering Document Control</h3>
+
+                <p>
+                  One platform for managing engineering
+                  drawings throughout their lifecycle.
+                </p>
+
+                <div className="dms-about-points">
+                  <span>
+                    <CheckCircle2 size={17} />
+                    Centralized repository
+                  </span>
+
+                  <span>
+                    <CheckCircle2 size={17} />
+                    Revision control
+                  </span>
+
+                  <span>
+                    <CheckCircle2 size={17} />
+                    Approval tracking
+                  </span>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        {/* FEATURES SECTION */}
+
+        <section
+          id="features"
+          className="dms-section dms-features"
+        >
+          <div className="dms-container">
+
+            <div className="dms-section-heading">
+              <span className="dms-tag">
+                SYSTEM CAPABILITIES
+              </span>
+
+              <h2>Core DMS Features</h2>
+
+              <p>
+                Manage engineering drawings in one platform.
+              </p>
+            </div>
+
+            <div className="dms-feature-grid">
+              {features.map(
+                ({ icon: Icon, title, description }) => (
+                  <article
+                    key={title}
+                    className="dms-feature-card"
+                  >
+                    <div className="dms-feature-icon">
+                      <Icon size={27} />
+                    </div>
+
+                    <h3>{title}</h3>
+
+                    <p>{description}</p>
+                  </article>
+                )
+              )}
+            </div>
+
+          </div>
+        </section>
+
+        {/* DRAWING WORKFLOW */}
+
+        <DrawingWorkflow />
+
+        {/* NEW: PLATFORM BENEFITS */}
+
+        <WhyRPPLDMS />
+
+        {/* NEW: DOCUMENT CONTROL */}
+
+        <DocumentControl />
+
+        {/* NEW: FAQ */}
+
+        <DMSFAQ />
+
+        {/* CALL TO ACTION */}
+
+        <section className="dms-cta">
+          <div className="dms-container">
+
+            <div className="dms-cta-content">
+
+              <div className="dms-cta-icon">
+                <DraftingCompass size={38} />
+              </div>
+
+              <span className="dms-tag">
+                RPPL ENGINEERING PLATFORM
+              </span>
+
+              <h2>Access RPPL DMS</h2>
+
+              <p>
+                Manage engineering drawings, technical
+                reviews, approvals and revisions from
+                one centralized digital platform.
+              </p>
 
               <Link
                 to="/login"
-                className="dms-hero-login"
+                className="dms-cta-login"
               >
+                <LogIn size={19} />
                 Login to DMS
-                <ArrowRight size={17} />
+                <ArrowRight size={18} />
               </Link>
 
-              <a
-                href="#features"
-                className="dms-outline-btn"
-              >
-                Explore Features
-              </a>
-
-            </div>
-
-            <div className="dms-hero-highlights">
-              <div>
-                <Layers3 size={19} />
-                <span>Centralized Drawings</span>
-              </div>
-
-              <div>
-                <ShieldCheck size={19} />
-                <span>Controlled Workflow</span>
-              </div>
             </div>
 
           </div>
+        </section>
 
-          <EngineeringBlueprint />
+      </main>
 
-        </div>
-      </section>
-
-      {/* ABOUT SECTION */}
-
-      <section
-        id="about"
-        className="dms-section dms-about"
-      >
-        <div className="dms-container">
-          <div className="dms-about-grid">
-
-            <div className="dms-about-content">
-
-              <span className="dms-tag">
-                ABOUT THE SYSTEM
-              </span>
-
-              <h2>About RPPL DMS</h2>
-
-              <p>
-                The RPPL Drawing Management System
-                centralizes engineering drawing activities
-                across projects and departments.
-              </p>
-
-              <p>
-                It supports collaboration between engineers,
-                reviewers, approvers and administrators,
-                with drawing revision history and workflow
-                visibility.
-              </p>
-
-            </div>
-
-            <div className="dms-about-panel">
-
-              <div className="dms-about-icon">
-                <Building2 size={38} />
-              </div>
-
-              <h3>Engineering Document Control</h3>
-
-              <p>
-                One platform for managing engineering
-                drawings throughout their lifecycle.
-              </p>
-
-              <div className="dms-about-points">
-                <span>
-                  <CheckCircle2 size={17} />
-                  Centralized repository
-                </span>
-
-                <span>
-                  <CheckCircle2 size={17} />
-                  Revision control
-                </span>
-
-                <span>
-                  <CheckCircle2 size={17} />
-                  Approval tracking
-                </span>
-              </div>
-
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* FEATURES SECTION */}
-
-      <section
-        id="features"
-        className="dms-section dms-features"
-      >
-        <div className="dms-container">
-
-          <div className="dms-section-heading">
-
-            <span className="dms-tag">
-              SYSTEM CAPABILITIES
-            </span>
-
-            <h2>Core DMS Features</h2>
-
-            <p>
-              Manage engineering drawings in one platform.
-            </p>
-
-          </div>
-
-          <div className="dms-feature-grid">
-
-            {features.map(
-              ({ icon: Icon, title, description }) => (
-                <article
-                  key={title}
-                  className="dms-feature-card"
-                >
-                  <div className="dms-feature-icon">
-                    <Icon size={27} />
-                  </div>
-
-                  <h3>{title}</h3>
-
-                  <p>{description}</p>
-
-                </article>
-              )
-            )}
-
-          </div>
-        </div>
-      </section>
-
-      {/* UPDATED TREE WORKFLOW */}
-
-      <DrawingWorkflow />
-
-      {/* CALL TO ACTION */}
-
-      <section className="dms-cta">
-        <div className="dms-container">
-
-          <h2>Access RPPL DMS</h2>
-
-          <p>
-            Manage engineering drawings, reviews,
-            approvals and revisions from one platform.
-          </p>
-
-          <Link
-            to="/login"
-            className="dms-cta-login"
-          >
-            <LogIn size={16} />
-            Login to DMS
-          </Link>
-
-        </div>
-      </section>
-
-      {/* FOOTER */}
+      {/* CORPORATE FOOTER */}
 
       <footer className="dms-footer">
-        <div className="dms-container dms-footer-content">
+        <div className="dms-container">
 
-          <div className="dms-footer-brand">
-            <DraftingCompass size={24} />
-            <strong>RPPL DMS</strong>
+          <div className="dms-footer-grid">
+
+            <div className="dms-footer-about">
+
+              <div className="dms-footer-brand">
+                <div className="dms-footer-brand-icon">
+                  <DraftingCompass size={28} />
+                </div>
+
+                <div>
+                  <strong>RPPL DMS</strong>
+                  <span>Drawing Management System</span>
+                </div>
+              </div>
+
+              <p>
+                A centralized engineering platform for
+                drawing submission, technical review,
+                approval and revision management.
+              </p>
+
+              <div className="dms-footer-logo-wrap">
+                <img
+                  src={rithwikLogo}
+                  alt="Rithwik Projects"
+                  className="dms-footer-logo"
+                />
+              </div>
+
+            </div>
+
+            <div className="dms-footer-links">
+              <h3>Quick Links</h3>
+
+              <a href="#home">Home</a>
+              <a href="#about">About RPPL DMS</a>
+              <a href="#features">Core Features</a>
+              <a href="#workflow">Drawing Workflow</a>
+              <a href="#benefits">Why RPPL DMS?</a>
+            </div>
+
+            <div className="dms-footer-links">
+              <h3>Platform</h3>
+
+              <a href="#control">Document Control</a>
+              <a href="#faq">Help & FAQ</a>
+
+              <Link to="/login">
+                Login to DMS
+              </Link>
+            </div>
+
           </div>
 
-          <span>
-            © {new Date().getFullYear()} RPPL |
-            Drawing Management System
-          </span>
+          <div className="dms-footer-bottom">
+            <span>
+              © {new Date().getFullYear()} Rithwik Projects.
+              All rights reserved.
+            </span>
+
+            <span>
+              RPPL Drawing Management System
+            </span>
+          </div>
 
         </div>
       </footer>
+
+      <BackToTop />
 
     </div>
   );

@@ -1,15 +1,24 @@
-/* =========================================
-   RPPL DMS LANDING PAGE
-   BLUE + CYAN + CONSTRUCTION GOLD
-========================================= */
+/* ============================================================
+   RPPL DMS - DRAWING MANAGEMENT SYSTEM
+   COMPLETE CORPORATE LANDING PAGE
+
+   THEME: ENGINEERING BLUE / CYAN / CONSTRUCTION GOLD
+   FILE: landing.css
+============================================================ */
+
+/* ============================================================
+   01. ROOT VARIABLES
+============================================================ */
 
 .dms-page {
   --landing-blue: #164e8c;
   --landing-deep: #103d70;
+  --landing-dark: #092b50;
   --landing-medium: #1766ad;
   --landing-cyan: #29b6e8;
   --landing-light: #a8e4ff;
   --landing-gold: #f5b942;
+  --landing-gold-light: #ffda83;
 
   --landing-bg: #eaf4fc;
   --landing-surface: #ffffff;
@@ -18,12 +27,20 @@
   --landing-text: #164e8c;
   --landing-muted: #416580;
 
+  --landing-shadow: 0 8px 24px rgba(16, 61, 112, 0.10);
+  --landing-shadow-hover: 0 16px 35px rgba(16, 61, 112, 0.18);
+
   width: 100%;
   min-height: 100vh;
+  margin: 0;
+
   background: var(--landing-bg);
   color: var(--landing-text);
+
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+
   overflow-x: clip;
-  font-family: "Inter", "Segoe UI", sans-serif;
 }
 
 .dms-page,
@@ -33,53 +50,75 @@
   box-sizing: border-box;
 }
 
+.dms-page a {
+  text-decoration: none;
+}
+
+.dms-page button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.dms-page img {
+  display: block;
+}
+
+.dms-page h1,
+.dms-page h2,
+.dms-page h3,
+.dms-page h4,
+.dms-page p {
+  margin: 0;
+}
+
 .dms-container {
   width: min(calc(100% - 64px), 1400px);
   margin: 0 auto;
 }
 
 .dms-page section {
-  scroll-margin-top: 90px;
+  scroll-margin-top: 100px;
 }
 
-/* =========================================
-   HEADER
-========================================= */
+/* ============================================================
+   02. HEADER
+============================================================ */
 
 .dms-header {
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1000;
 
   background: linear-gradient(
     110deg,
-    #103d70,
-    #164e8c 55%,
-    #1766ad
+    #103d70 0%,
+    #164e8c 50%,
+    #1766ad 100%
   );
 
   border-bottom: 3px solid var(--landing-gold);
 
-  box-shadow:
-    0 5px 20px rgba(16, 61, 112, 0.2);
+  box-shadow: 0 5px 20px rgba(16, 61, 112, 0.22);
 }
 
 .dms-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 76px;
-  gap: 20px;
+
+  min-height: 82px;
+  gap: 30px;
 }
 
-/* =========================================
-   BRAND
-========================================= */
+/* ============================================================
+   03. BRAND
+============================================================ */
 
 .dms-brand {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+
   flex-shrink: 0;
   text-decoration: none;
 }
@@ -89,8 +128,9 @@
   align-items: center;
   justify-content: center;
 
-  width: 50px;
-  height: 50px;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
 
   background: linear-gradient(
     145deg,
@@ -99,11 +139,17 @@
   );
 
   color: var(--landing-deep);
+
   border: 1px solid #d5efff;
   border-radius: 13px;
 
-  box-shadow:
-    0 5px 15px rgba(41, 182, 232, 0.2);
+  box-shadow: 0 5px 15px rgba(41, 182, 232, 0.25);
+
+  transition: transform 0.25s ease;
+}
+
+.dms-brand:hover .dms-brand-icon {
+  transform: rotate(-5deg);
 }
 
 .dms-brand-text {
@@ -114,75 +160,148 @@
 
 .dms-brand-text strong {
   color: #ffffff;
-  font-size: 23px;
+
+  font-size: 24px;
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.15;
   letter-spacing: 1px;
 }
 
 .dms-brand-text span {
   color: #c5e5fa;
+
   font-size: 12px;
   font-weight: 500;
+  line-height: 1.4;
 }
 
-/* =========================================
-   NAVIGATION
-========================================= */
+/* ============================================================
+   04. NAVIGATION - IMPROVED SPACING
+============================================================ */
 
 .dms-nav-links {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+
+  flex: 1;
+  gap: clamp(18px, 2.5vw, 42px);
 }
 
 .dms-nav-links a {
+  position: relative;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  padding: 9px 14px;
+  padding: 10px 15px;
 
   color: #e3f3ff;
+
   border: 1px solid transparent;
   border-radius: 8px;
 
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
-  text-decoration: none;
+  white-space: nowrap;
 
-  transition: all 0.25s ease;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.dms-nav-links a::after {
+  content: "";
+
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+
+  width: 0;
+  height: 2px;
+
+  background: var(--landing-gold);
+  border-radius: 10px;
+
+  transform: translateX(-50%);
+  transition: width 0.25s ease;
 }
 
 .dms-nav-links a:hover {
   background: rgba(168, 228, 255, 0.15);
   border-color: rgba(168, 228, 255, 0.3);
   color: #ffffff;
+
+  transform: translateY(-2px);
 }
 
-/* =========================================
-   SMALL NAVBAR LOGIN BUTTON
-========================================= */
+.dms-nav-links a:hover::after {
+  width: 65%;
+}
+
+/* ============================================================
+   05. RITHWIK HEADER LOGO
+   KEEP ORIGINAL RIGHT-SIDE POSITION
+============================================================ */
+
+.dms-center-logo-wrap {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 215px;
+  height: 48px;
+  flex-shrink: 0;
+
+  margin: 0;
+  padding: 0;
+
+  background: #ffffff;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+
+  overflow: hidden;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+}
+
+.dms-center-logo {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  transform: scale(2.85);
+  transform-origin: center;
+
+  filter: contrast(1.18) saturate(1.12);
+
+  mix-blend-mode: normal;
+}
+
+/* ============================================================
+   06. OPTIONAL NAVBAR LOGIN
+============================================================ */
 
 .dms-header .dms-navbar-login {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  width: auto;
-  min-width: 76px;
-  max-width: none;
+  min-width: 80px;
+  min-height: 36px;
 
-  height: 32px;
-  min-height: 32px;
-  max-height: 32px;
-
-  padding: 0 12px;
-  margin: 0 0 0 auto;
-
-  flex: 0 0 auto;
-  gap: 6px;
+  padding: 8px 14px;
+  gap: 7px;
 
   background: linear-gradient(
     135deg,
@@ -193,40 +312,22 @@
   color: #103d70;
 
   border: 1px solid #ffda83;
-  border-radius: 7px;
+  border-radius: 8px;
 
   font-size: 13px;
   font-weight: 700;
-  line-height: 1;
-  text-decoration: none;
   white-space: nowrap;
 
-  box-shadow:
-    0 3px 10px rgba(245, 185, 66, 0.2);
-
-  transition: all 0.2s ease;
-}
-
-.dms-header .dms-navbar-login svg {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
+  transition: transform 0.25s ease;
 }
 
 .dms-header .dms-navbar-login:hover {
-  background: linear-gradient(
-    135deg,
-    #ffe5a7,
-    #f5b942
-  );
-
-  color: #103d70;
   transform: translateY(-2px);
 }
 
-/* =========================================
-   HERO SECTION
-========================================= */
+/* ============================================================
+   07. HERO SECTION
+============================================================ */
 
 .dms-hero {
   position: relative;
@@ -256,16 +357,17 @@
 
   background-image:
     linear-gradient(
-      rgba(168, 228, 255, 0.1) 1px,
+      rgba(168, 228, 255, 0.10) 1px,
       transparent 1px
     ),
     linear-gradient(
       90deg,
-      rgba(168, 228, 255, 0.1) 1px,
+      rgba(168, 228, 255, 0.10) 1px,
       transparent 1px
     );
 
   background-size: 36px 36px;
+
   animation: dmsGridMove 20s linear infinite;
   pointer-events: none;
 }
@@ -292,8 +394,9 @@
 
 .dms-hero-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
+
   gap: 55px;
   padding: 80px 0;
 }
@@ -302,21 +405,23 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+
   gap: 23px;
+  min-width: 0;
 
   animation: dmsSlideLeft 0.8s ease both;
 }
 
-/* =========================================
-   TAGS
-========================================= */
+/* ============================================================
+   08. SECTION TAGS
+============================================================ */
 
 .dms-tag {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
 
+  gap: 8px;
   padding: 8px 14px;
 
   background: #dceefa;
@@ -329,34 +434,39 @@
   font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
+  line-height: 1.4;
 }
 
-.dms-hero .dms-tag {
+.dms-hero .dms-tag,
+.dms-cta .dms-tag {
   background: rgba(41, 182, 232, 0.15);
   color: #d5f3ff;
+
   border-color: rgba(168, 228, 255, 0.4);
+
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-/* =========================================
-   HERO TEXT
-========================================= */
+/* ============================================================
+   09. HERO TEXT
+============================================================ */
 
 .dms-hero-content h1 {
   margin: 0;
 
   color: #ffffff;
+
   font-size: clamp(44px, 5vw, 76px);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -2px;
 
-  text-shadow:
-    0 4px 16px rgba(16, 61, 112, 0.25);
+  text-shadow: 0 4px 16px rgba(16, 61, 112, 0.25);
 }
 
 .dms-hero-content h1 span {
-  color: #ffda83;
+  color: var(--landing-gold-light);
 }
 
 .dms-hero-content p {
@@ -364,31 +474,35 @@
   margin: 0;
 
   color: #d8edff;
+
   font-size: clamp(16px, 1.3vw, 19px);
   line-height: 1.8;
 }
 
-/* =========================================
-   HERO BUTTONS
-========================================= */
+/* ============================================================
+   10. HERO BUTTONS
+============================================================ */
 
 .dms-hero-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
+
   gap: 15px;
   margin-top: 8px;
 }
 
-.dms-hero-login {
+.dms-hero-login,
+.dms-cta-login {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+
+  gap: 9px;
 
   width: fit-content;
-  min-height: 42px;
-  padding: 9px 18px;
+  min-height: 44px;
+  padding: 10px 20px;
 
   background: linear-gradient(
     135deg,
@@ -398,21 +512,25 @@
   );
 
   color: #103d70;
+
   border: 1px solid #ffda83;
   border-radius: 9px;
 
   font-size: 14px;
   font-weight: 700;
-  text-decoration: none;
   white-space: nowrap;
+  text-decoration: none;
 
-  box-shadow:
-    0 5px 15px rgba(245, 185, 66, 0.25);
+  box-shadow: 0 5px 15px rgba(245, 185, 66, 0.25);
 
-  transition: all 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
 }
 
-.dms-hero-login:hover {
+.dms-hero-login:hover,
+.dms-cta-login:hover {
   background: linear-gradient(
     135deg,
     #ffe5a7,
@@ -420,7 +538,9 @@
   );
 
   color: #103d70;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+
+  box-shadow: 0 8px 22px rgba(245, 185, 66, 0.35);
 }
 
 .dms-outline-btn {
@@ -428,10 +548,10 @@
   align-items: center;
   justify-content: center;
 
-  min-height: 42px;
-  padding: 9px 18px;
+  min-height: 44px;
+  padding: 10px 20px;
 
-  background: rgba(168, 228, 255, 0.1);
+  background: rgba(168, 228, 255, 0.10);
   color: #ffffff;
 
   border: 1px solid rgba(168, 228, 255, 0.5);
@@ -439,27 +559,30 @@
 
   font-size: 14px;
   font-weight: 600;
-  text-decoration: none;
   white-space: nowrap;
 
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
   transition: all 0.25s ease;
 }
 
 .dms-outline-btn:hover {
   background: rgba(168, 228, 255, 0.23);
   color: #ffffff;
-  transform: translateY(-2px);
+
+  transform: translateY(-3px);
 }
 
-/* =========================================
-   HERO HIGHLIGHTS
-========================================= */
+/* ============================================================
+   11. HERO HIGHLIGHTS
+============================================================ */
 
 .dms-hero-highlights {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+
   gap: 22px;
   margin-top: 10px;
 }
@@ -470,20 +593,23 @@
   gap: 8px;
 
   color: #d5f3ff;
+
   font-size: 13px;
   font-weight: 500;
 }
 
 .dms-hero-highlights svg {
   color: var(--landing-gold);
+  flex-shrink: 0;
 }
 
-/* =========================================
-   BLUEPRINT VISUAL
-========================================= */
+/* ============================================================
+   12. ENGINEERING BLUEPRINT
+============================================================ */
 
 .dms-hero-visual {
   position: relative;
+
   width: 100%;
   min-width: 0;
   padding: 30px 0;
@@ -511,8 +637,8 @@
   -webkit-backdrop-filter: blur(16px);
 
   box-shadow:
-    0 22px 50px rgba(16, 61, 112, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 22px 50px rgba(16, 61, 112, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
 }
 
 .dms-blueprint::before {
@@ -536,9 +662,9 @@
   pointer-events: none;
 }
 
-/* =========================================
-   BLUEPRINT HEADER
-========================================= */
+/* ============================================================
+   13. BLUEPRINT HEADER
+============================================================ */
 
 .dms-blueprint-top {
   position: relative;
@@ -547,9 +673,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
 
+  gap: 12px;
   padding-bottom: 16px;
+
   border-bottom: 1px solid rgba(168, 228, 255, 0.4);
 }
 
@@ -559,13 +686,15 @@
   gap: 9px;
 
   color: #ffffff;
+
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1px;
 }
 
 .dms-blueprint-title svg {
-  color: #a8e4ff;
+  color: var(--landing-light);
+  flex-shrink: 0;
 }
 
 .dms-drawing-live {
@@ -589,32 +718,38 @@
 .dms-live-dot {
   width: 7px;
   height: 7px;
+
   background: var(--landing-gold);
   border-radius: 50%;
+
   animation: dmsPulse 2s ease infinite;
 }
 
-/* =========================================
-   DRAWING AREA
-========================================= */
+/* ============================================================
+   14. DRAWING AREA
+============================================================ */
 
 .dms-drawing-area {
   position: relative;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   width: 100%;
   overflow: hidden;
 }
 
 .dms-drawing {
   display: block;
+
   width: 100%;
   height: auto;
   max-height: 390px;
 
-  filter:
-    drop-shadow(0 0 6px rgba(41, 182, 232, 0.3));
+  filter: drop-shadow(
+    0 0 6px rgba(41, 182, 232, 0.3)
+  );
 }
 
 .dms-scan-line {
@@ -633,16 +768,15 @@
     transparent
   );
 
-  box-shadow:
-    0 0 15px rgba(41, 182, 232, 0.7);
+  box-shadow: 0 0 15px rgba(41, 182, 232, 0.7);
 
   animation: dmsScan 5s linear infinite;
   pointer-events: none;
 }
 
-/* =========================================
-   BLUEPRINT FOOTER
-========================================= */
+/* ============================================================
+   15. BLUEPRINT FOOTER
+============================================================ */
 
 .dms-blueprint-bottom {
   position: relative;
@@ -650,9 +784,10 @@
 
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 12px;
 
+  gap: 12px;
   padding-top: 16px;
+
   border-top: 1px solid rgba(168, 228, 255, 0.4);
 }
 
@@ -664,6 +799,7 @@
 
 .dms-blueprint-bottom span {
   color: #b5e2fa;
+
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.8px;
@@ -671,13 +807,14 @@
 
 .dms-blueprint-bottom strong {
   color: #ffffff;
+
   font-size: 12px;
   font-weight: 700;
 }
 
-/* =========================================
-   FLOATING CARDS
-========================================= */
+/* ============================================================
+   16. FLOATING DRAWING CARDS
+============================================================ */
 
 .dms-floating-card {
   position: absolute;
@@ -690,11 +827,11 @@
   padding: 12px 16px;
 
   background: #f2f8fd;
+
   border: 1px solid #bfd5e8;
   border-radius: 14px;
 
-  box-shadow:
-    0 12px 28px rgba(16, 61, 112, 0.22);
+  box-shadow: 0 12px 28px rgba(16, 61, 112, 0.22);
 
   animation: dmsFloat 5s ease-in-out infinite;
 }
@@ -707,6 +844,7 @@
 .dms-floating-bottom {
   bottom: 0;
   left: -20px;
+
   animation-delay: 1.5s;
 }
 
@@ -721,6 +859,7 @@
 
   background: #d9eafa;
   color: #164e8c;
+
   border-radius: 10px;
 }
 
@@ -731,27 +870,26 @@
 
 .dms-floating-card strong {
   display: block;
+
   color: #164e8c;
+
   font-size: 13px;
   font-weight: 700;
 }
 
 .dms-floating-card span {
   display: block;
+
   color: #52738f;
   font-size: 11px;
 }
 
-/* =========================================
-   GENERAL SECTIONS
-========================================= */
+/* ============================================================
+   17. GENERAL SECTIONS
+============================================================ */
 
 .dms-section {
   padding: 80px 0;
-}
-
-.dms-about {
-  background: #ffffff;
 }
 
 .dms-section h2,
@@ -760,6 +898,7 @@
   margin: 0;
 
   color: #164e8c;
+
   font-size: clamp(32px, 3.5vw, 48px);
   font-weight: 800;
   line-height: 1.2;
@@ -769,18 +908,63 @@
 .dms-section p,
 .dms-workflow-tree-section p {
   color: #416580;
+
   font-size: 16px;
   line-height: 1.8;
 }
 
-/* =========================================
-   ABOUT SECTION
-========================================= */
+/* ============================================================
+   18. SECTION HEADINGS
+============================================================ */
+
+.dms-section-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 14px;
+  margin-bottom: 42px;
+
+  text-align: center;
+}
+
+.dms-section-heading p {
+  max-width: 750px;
+  margin: 0;
+}
+
+.dms-section-heading h2::after {
+  content: "";
+
+  display: block;
+
+  width: 80px;
+  height: 4px;
+  margin: 15px auto 0;
+
+  background: linear-gradient(
+    90deg,
+    #164e8c,
+    #29b6e8,
+    #f5b942
+  );
+
+  border-radius: 20px;
+}
+
+/* ============================================================
+   19. ABOUT SECTION
+============================================================ */
+
+.dms-about {
+  background: #ffffff;
+}
 
 .dms-about-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   align-items: center;
+
   gap: 55px;
 }
 
@@ -788,6 +972,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+
   gap: 18px;
 }
 
@@ -814,8 +999,7 @@
   border: 1px solid #bfd5e8;
   border-radius: 22px;
 
-  box-shadow:
-    0 12px 28px rgba(22, 78, 140, 0.1);
+  box-shadow: var(--landing-shadow);
 }
 
 .dms-about-panel::before {
@@ -846,12 +1030,13 @@
 
   background: #d9eafa;
   color: #164e8c;
+
   border-radius: 17px;
 }
 
 .dms-about-panel h3 {
-  margin: 0;
   color: #164e8c;
+
   font-size: 23px;
   font-weight: 700;
 }
@@ -873,17 +1058,19 @@
   gap: 9px;
 
   color: #164e8c;
+
   font-size: 14px;
   font-weight: 600;
 }
 
 .dms-about-points svg {
   color: #087eb8;
+  flex-shrink: 0;
 }
 
-/* =========================================
-   FEATURES BACKGROUND
-========================================= */
+/* ============================================================
+   20. FEATURES SECTION
+============================================================ */
 
 .dms-features {
   background:
@@ -909,55 +1096,16 @@
     100% 100%;
 }
 
-/* =========================================
-   SECTION HEADING
-========================================= */
-
-.dms-section-heading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-
-  margin-bottom: 42px;
-  text-align: center;
-}
-
-.dms-section-heading p {
-  margin: 0;
-}
-
-.dms-section-heading h2::after {
-  content: "";
-
-  display: block;
-  width: 80px;
-  height: 4px;
-  margin: 15px auto 0;
-
-  background: linear-gradient(
-    90deg,
-    #164e8c,
-    #29b6e8,
-    #f5b942
-  );
-
-  border-radius: 20px;
-}
-
-/* =========================================
-   FEATURE GRID
-========================================= */
-
 .dms-feature-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+
   gap: 24px;
 }
 
-/* =========================================
-   FEATURE CARDS
-========================================= */
+/* ============================================================
+   21. FEATURE CARDS
+============================================================ */
 
 .dms-feature-card {
   position: relative;
@@ -978,10 +1126,12 @@
   border: 1px solid #bfd5e8;
   border-radius: 20px;
 
-  box-shadow:
-    0 6px 18px rgba(22, 78, 140, 0.09);
+  box-shadow: var(--landing-shadow);
 
-  transition: all 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .dms-feature-card::before {
@@ -1007,8 +1157,7 @@
   transform: translateY(-7px);
   border-color: #29b6e8;
 
-  box-shadow:
-    0 16px 32px rgba(22, 78, 140, 0.18);
+  box-shadow: var(--landing-shadow-hover);
 }
 
 .dms-feature-icon {
@@ -1026,6 +1175,7 @@
   );
 
   color: #164e8c;
+
   border: 1px solid #bfd5e8;
   border-radius: 17px;
 
@@ -1044,26 +1194,28 @@
 }
 
 .dms-feature-card h3 {
-  margin: 0;
   color: #164e8c;
+
   font-size: 21px;
   font-weight: 700;
+  line-height: 1.35;
 }
 
 .dms-feature-card p {
-  margin: 0;
   color: #416580;
+
   font-size: 15px;
   line-height: 1.7;
 }
 
-/* =========================================
-   NEW WORKFLOW TREE SECTION
-========================================= */
+/* ============================================================
+   22. DRAWING WORKFLOW SECTION
+============================================================ */
 
 .dms-workflow-tree-section {
   position: relative;
-  padding: 65px 0;
+
+  padding: 75px 0;
 
   background-color: #eaf3fb;
 
@@ -1089,9 +1241,9 @@
   margin-bottom: 35px;
 }
 
-/* =========================================
-   MAIN TREE
-========================================= */
+/* ============================================================
+   23. WORKFLOW TREE
+============================================================ */
 
 .dms-tree {
   display: flex;
@@ -1101,13 +1253,10 @@
   width: 100%;
 }
 
-/* =========================================
-   WORKFLOW NODE
-========================================= */
-
 .dms-tree-node {
   display: flex;
   align-items: center;
+
   gap: 14px;
 
   width: 100%;
@@ -1124,8 +1273,7 @@
   border: 1px solid #aac9e1;
   border-radius: 14px;
 
-  box-shadow:
-    0 5px 15px rgba(30, 84, 130, 0.08);
+  box-shadow: 0 5px 15px rgba(30, 84, 130, 0.08);
 
   transition:
     transform 0.2s ease,
@@ -1134,14 +1282,8 @@
 
 .dms-tree-node:hover {
   transform: translateY(-3px);
-
-  box-shadow:
-    0 8px 20px rgba(30, 84, 130, 0.15);
+  box-shadow: 0 8px 20px rgba(30, 84, 130, 0.15);
 }
-
-/* =========================================
-   NODE ICON
-========================================= */
 
 .dms-tree-icon {
   display: grid;
@@ -1152,15 +1294,12 @@
   flex-shrink: 0;
 
   background: #d4e7f8;
+
   border: 1px solid #b5d3eb;
   border-radius: 12px;
 
   color: #216aa4;
 }
-
-/* =========================================
-   NODE TEXT
-========================================= */
 
 .dms-tree-content {
   min-width: 0;
@@ -1169,18 +1308,20 @@
 .dms-tree-content span {
   display: block;
 
+  margin-bottom: 3px;
+
   color: #5980a0;
+
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1px;
-
-  margin-bottom: 3px;
 }
 
 .dms-tree-content h3 {
   margin: 0 0 4px;
 
   color: #164d7d;
+
   font-size: 16px;
   font-weight: 700;
   line-height: 1.3;
@@ -1190,13 +1331,14 @@
   margin: 0;
 
   color: #52738e;
+
   font-size: 13px;
   line-height: 1.4;
 }
 
-/* =========================================
-   VERTICAL CONNECTORS
-========================================= */
+/* ============================================================
+   24. WORKFLOW CONNECTORS
+============================================================ */
 
 .dms-tree-connector {
   position: relative;
@@ -1206,7 +1348,7 @@
   justify-content: center;
 
   width: 2px;
-  height: 30px;
+  height: 32px;
 
   background: #6396bd;
   color: #3676a9;
@@ -1219,16 +1361,16 @@
   background: #eaf3fb;
 }
 
-/* =========================================
-   DECISION NODE
-========================================= */
+/* ============================================================
+   25. WORKFLOW DECISION
+============================================================ */
 
 .dms-tree-decision {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
 
+  gap: 9px;
   padding: 13px 25px;
 
   background: linear-gradient(
@@ -1241,16 +1383,16 @@
   border-radius: 12px;
 
   color: #674d18;
+
   font-size: 15px;
   font-weight: 700;
 
-  box-shadow:
-    0 4px 12px rgba(180, 135, 40, 0.15);
+  box-shadow: 0 4px 12px rgba(180, 135, 40, 0.15);
 }
 
-/* =========================================
-   HORIZONTAL TREE CONNECTORS
-========================================= */
+/* ============================================================
+   26. WORKFLOW BRANCHES
+============================================================ */
 
 .dms-tree-branches {
   position: relative;
@@ -1275,19 +1417,13 @@
 
 .dms-tree-branch-line {
   position: absolute;
-
   top: 24px;
   left: 25%;
   right: 25%;
 
   height: 2px;
-
   background: #6396bd;
 }
-
-/* =========================================
-   BRANCH GRID
-========================================= */
 
 .dms-tree-branch-grid {
   display: grid;
@@ -1307,13 +1443,10 @@
   align-items: center;
 }
 
-/* Correct connector alignment */
-
 .dms-tree-branch::before {
   content: "";
 
   position: absolute;
-
   top: -24px;
   left: 50%;
 
@@ -1323,19 +1456,15 @@
   background: #6396bd;
 }
 
-/* =========================================
-   BRANCH LABELS
-========================================= */
-
 .dms-tree-branch-label {
   margin-bottom: 10px;
   padding: 5px 12px;
 
-  border: 1px solid #9fc7e4;
-  border-radius: 20px;
-
   background: #d8ebfa;
   color: #21649a;
+
+  border: 1px solid #9fc7e4;
+  border-radius: 20px;
 
   font-size: 10px;
   font-weight: 700;
@@ -1348,9 +1477,9 @@
   color: #95611b;
 }
 
-/* =========================================
-   FINAL RELEASE NODE
-========================================= */
+/* ============================================================
+   27. RELEASE AND REVISION NODES
+============================================================ */
 
 .dms-tree-release {
   background: linear-gradient(
@@ -1361,10 +1490,6 @@
 
   border-color: #76a9cf;
 }
-
-/* =========================================
-   REVISION NODES
-========================================= */
 
 .dms-tree-revision {
   background: linear-gradient(
@@ -1390,39 +1515,395 @@
   color: #8a704c;
 }
 
-/* =========================================
-   RESUBMISSION LOOP
-========================================= */
-
 .dms-tree-return {
   display: flex;
   align-items: center;
   justify-content: center;
+
   gap: 7px;
 
   margin-top: 12px;
   padding: 8px 12px;
 
+  background: #fff5e3;
+  color: #95611b;
+
   border: 1px dashed #c39a52;
   border-radius: 9px;
 
-  color: #95611b;
-  background: #fff5e3;
-
   font-size: 12px;
   font-weight: 600;
+  text-align: center;
 }
 
-/* =========================================
-   CALL TO ACTION
-========================================= */
+/* ============================================================
+   28. WHY RPPL DMS - BENEFITS SECTION
+   MISSING IN PREVIOUS CSS
+============================================================ */
+
+.dms-benefits {
+  background: #ffffff;
+}
+
+.dms-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 24px;
+}
+
+.dms-benefit-card {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding: 28px;
+
+  background: linear-gradient(
+    145deg,
+    #f8fcff,
+    #eaf4fc
+  );
+
+  border: 1px solid #bfd5e8;
+  border-radius: 20px;
+
+  box-shadow: 0 6px 18px rgba(22, 78, 140, 0.08);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.dms-benefit-card::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 4px;
+
+  background: linear-gradient(
+    90deg,
+    #164e8c,
+    #29b6e8
+  );
+}
+
+.dms-benefit-card:hover {
+  transform: translateY(-6px);
+  border-color: #29b6e8;
+
+  box-shadow: var(--landing-shadow-hover);
+}
+
+.dms-benefit-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 62px;
+  height: 62px;
+
+  background: linear-gradient(
+    135deg,
+    #164e8c,
+    #1766ad
+  );
+
+  color: #ffffff;
+  border-radius: 16px;
+
+  box-shadow: 0 5px 14px rgba(22, 78, 140, 0.2);
+}
+
+.dms-benefit-card h3 {
+  color: #164e8c;
+
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.dms-benefit-card p {
+  color: #416580;
+
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ============================================================
+   29. DOCUMENT SECURITY AND CONTROL
+   MISSING IN PREVIOUS CSS
+============================================================ */
+
+.dms-control-section {
+  position: relative;
+
+  background: linear-gradient(
+    145deg,
+    #eaf4fc,
+    #d9eafa
+  );
+}
+
+.dms-control-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+
+  gap: 55px;
+}
+
+.dms-control-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 18px;
+}
+
+.dms-control-content h2 {
+  color: var(--landing-deep);
+}
+
+.dms-control-content p {
+  margin: 0;
+}
+
+.dms-control-panel {
+  position: relative;
+  overflow: hidden;
+
+  padding: 28px;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #f0f8ff
+  );
+
+  border: 1px solid #b8d3e9;
+  border-radius: 22px;
+
+  box-shadow: var(--landing-shadow);
+}
+
+.dms-control-panel::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 5px;
+
+  background: linear-gradient(
+    90deg,
+    #164e8c,
+    #29b6e8,
+    #f5b942
+  );
+}
+
+.dms-control-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding-bottom: 18px;
+  margin-bottom: 10px;
+
+  color: #164e8c;
+
+  border-bottom: 1px solid #bfd5e8;
+}
+
+.dms-control-panel-header h3 {
+  color: #164e8c;
+
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.dms-control-panel-header svg {
+  color: #1766ad;
+  flex-shrink: 0;
+}
+
+.dms-control-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.dms-control-item {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+  padding: 14px 0;
+
+  border-bottom: 1px solid #dce9f3;
+}
+
+.dms-control-item:last-child {
+  border-bottom: none;
+}
+
+.dms-control-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+
+  background: #dceefa;
+  color: #164e8c;
+
+  border: 1px solid #bfd5e8;
+  border-radius: 12px;
+}
+
+.dms-control-item h4 {
+  margin: 0 0 4px;
+
+  color: #164e8c;
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.dms-control-item p {
+  margin: 0;
+
+  color: #416580;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   30. FAQ SECTION
+   MISSING IN PREVIOUS CSS
+============================================================ */
+
+.dms-faq {
+  background: #ffffff;
+}
+
+.dms-faq-list {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 900px;
+
+  margin: 0 auto;
+  gap: 14px;
+}
+
+.dms-faq-item {
+  overflow: hidden;
+
+  background: #f5faff;
+
+  border: 1px solid #bfd5e8;
+  border-radius: 14px;
+
+  box-shadow: 0 4px 12px rgba(22, 78, 140, 0.05);
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.dms-faq-item:hover {
+  border-color: #29b6e8;
+}
+
+.dms-faq-item.is-open {
+  border-color: #1766ad;
+  box-shadow: 0 6px 18px rgba(22, 78, 140, 0.10);
+}
+
+.dms-faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  gap: 15px;
+
+  padding: 19px 22px;
+
+  background: transparent;
+  color: #164e8c;
+
+  border: none;
+  border-radius: 0;
+
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+  line-height: 1.5;
+
+  transition: background 0.25s ease;
+}
+
+.dms-faq-question:hover {
+  background: #e5f2fc;
+}
+
+.dms-faq-item.is-open .dms-faq-question {
+  background: #dceefa;
+}
+
+.dms-faq-chevron {
+  flex-shrink: 0;
+  color: #1766ad;
+
+  transition: transform 0.25s ease;
+}
+
+.dms-faq-item.is-open .dms-faq-chevron {
+  transform: rotate(180deg);
+}
+
+.dms-faq-answer {
+  padding: 16px 22px 20px;
+  animation: dmsFadeIn 0.25s ease;
+}
+
+.dms-faq-answer p {
+  margin: 0;
+
+  color: #416580;
+
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ============================================================
+   31. CALL TO ACTION
+============================================================ */
 
 .dms-cta {
   position: relative;
   isolation: isolate;
   overflow: hidden;
 
-  padding: 65px 0;
+  padding: 70px 0;
 
   background: linear-gradient(
     120deg,
@@ -1443,17 +1924,47 @@
 
   background-image:
     linear-gradient(
-      rgba(168, 228, 255, 0.1) 1px,
+      rgba(168, 228, 255, 0.10) 1px,
       transparent 1px
     ),
     linear-gradient(
       90deg,
-      rgba(168, 228, 255, 0.1) 1px,
+      rgba(168, 228, 255, 0.10) 1px,
       transparent 1px
     );
 
   background-size: 32px 32px;
+
   animation: dmsGridMove 20s linear infinite;
+  pointer-events: none;
+}
+
+.dms-cta-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 15px;
+
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.dms-cta-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 76px;
+  height: 76px;
+
+  background: rgba(168, 228, 255, 0.15);
+  color: #ffda83;
+
+  border: 1px solid rgba(168, 228, 255, 0.4);
+  border-radius: 20px;
+
+  backdrop-filter: blur(10px);
 }
 
 .dms-cta h2 {
@@ -1462,91 +1973,262 @@
 
 .dms-cta p {
   max-width: 650px;
-  margin: 15px auto 24px;
+  margin: 0 auto 8px;
 
   color: #d8edff;
+
   font-size: 16px;
   line-height: 1.7;
 }
 
-/* =========================================
-   COMPACT BOTTOM LOGIN BUTTON
-========================================= */
-
 .dms-cta-login {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
+  min-height: 42px;
+  padding: 9px 18px;
+}
 
-  width: fit-content;
-  min-height: 36px;
-  padding: 7px 16px;
+/* ============================================================
+   32. CORPORATE FOOTER
+   COMPLETE FOOTER GRID
+============================================================ */
+
+.dms-footer {
+  padding: 50px 0 20px;
 
   background: linear-gradient(
     135deg,
-    #ffda83,
-    #f5b942
+    #092b50,
+    #103d70
   );
 
-  color: #103d70;
-
-  border: 1px solid #ffda83;
-  border-radius: 8px;
-
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-
-  transition: all 0.25s ease;
-}
-
-.dms-cta-login:hover {
-  color: #103d70;
-  transform: translateY(-2px);
-
-  box-shadow:
-    0 5px 14px rgba(245, 185, 66, 0.3);
-}
-
-/* =========================================
-   FOOTER
-========================================= */
-
-.dms-footer {
-  padding: 24px 0;
-  background: #103d70;
   border-top: 3px solid #f5b942;
 }
 
-.dms-footer-content {
+.dms-footer-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr;
+
+  gap: 50px;
+  padding-bottom: 32px;
+}
+
+.dms-footer-about {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 16px;
 }
 
 .dms-footer-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+
   color: #ffffff;
 }
 
+.dms-footer-brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+
+  background: #dceefa;
+  color: #103d70;
+
+  border-radius: 12px;
+}
+
+.dms-footer-brand > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
 .dms-footer-brand strong {
-  font-size: 18px;
+  color: #ffffff;
+
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
 }
 
-.dms-footer-content > span {
+.dms-footer-brand span {
   color: #c5e5fa;
-  font-size: 13px;
+
+  font-size: 12px;
 }
 
-/* =========================================
-   ANIMATIONS
-========================================= */
+.dms-footer-about p {
+  max-width: 420px;
+  margin: 0;
+
+  color: #c5e5fa;
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ============================================================
+   33. FOOTER RITHWIK LOGO
+============================================================ */
+
+.dms-footer-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 215px;
+  height: 52px;
+
+  background: #ffffff;
+
+  border: 1px solid #dceefa;
+  border-radius: 8px;
+
+  overflow: hidden;
+}
+
+.dms-footer-logo {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  transform: scale(2.85);
+  transform-origin: center;
+
+  filter: contrast(1.18) saturate(1.12);
+}
+
+/* ============================================================
+   34. FOOTER LINKS
+============================================================ */
+
+.dms-footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 11px;
+}
+
+.dms-footer-links h3 {
+  position: relative;
+
+  margin: 0 0 8px;
+  padding-bottom: 10px;
+
+  color: #ffffff;
+
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.dms-footer-links h3::after {
+  content: "";
+
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 38px;
+  height: 3px;
+
+  background: #f5b942;
+  border-radius: 10px;
+}
+
+.dms-footer-links a {
+  color: #c5e5fa;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.dms-footer-links a:hover {
+  color: #ffda83;
+  transform: translateX(4px);
+}
+
+/* ============================================================
+   35. FOOTER BOTTOM
+============================================================ */
+
+.dms-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 12px;
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(168, 228, 255, 0.25);
+}
+
+.dms-footer-bottom span {
+  color: #b9d9ee;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   36. BACK TO TOP BUTTON
+   MISSING IN PREVIOUS CSS
+============================================================ */
+
+.dms-back-to-top {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 900;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+  padding: 0;
+
+  background: linear-gradient(
+    135deg,
+    #164e8c,
+    #087eb8
+  );
+
+  color: #ffffff;
+
+  border: 1px solid #a8e4ff;
+  border-radius: 13px;
+
+  box-shadow: 0 6px 18px rgba(16, 61, 112, 0.3);
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+
+  animation: dmsFadeIn 0.3s ease;
+}
+
+.dms-back-to-top:hover {
+  background: #103d70;
+  transform: translateY(-4px);
+}
+
+/* ============================================================
+   37. ANIMATIONS
+============================================================ */
 
 @keyframes dmsGridMove {
   from {
@@ -1592,13 +2274,11 @@
 @keyframes dmsPulse {
   0%,
   100% {
-    box-shadow:
-      0 0 0 0 rgba(245, 185, 66, 0.4);
+    box-shadow: 0 0 0 0 rgba(245, 185, 66, 0.4);
   }
 
   50% {
-    box-shadow:
-      0 0 0 6px rgba(245, 185, 66, 0);
+    box-shadow: 0 0 0 6px rgba(245, 185, 66, 0);
   }
 }
 
@@ -1626,11 +2306,34 @@
   }
 }
 
-/* =========================================
-   LARGE LAPTOP
-========================================= */
+@keyframes dmsFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   38. LARGE LAPTOP
+============================================================ */
 
 @media (max-width: 1200px) {
+
+  .dms-nav {
+    gap: 20px;
+  }
+
+  .dms-nav-links {
+    gap: 15px;
+  }
+
+  .dms-nav-links a {
+    padding: 9px 12px;
+    font-size: 14px;
+  }
 
   .dms-hero-grid {
     gap: 35px;
@@ -1640,15 +2343,8 @@
     font-size: clamp(40px, 4.5vw, 60px);
   }
 
-  .dms-nav-links {
-    gap: 2px;
-  }
-
-  .dms-nav-links a {
-    padding: 9px 11px;
-  }
-
-  .dms-feature-card {
+  .dms-feature-card,
+  .dms-benefit-card {
     padding: 23px;
   }
 
@@ -1660,11 +2356,16 @@
     left: -8px;
   }
 
+  .dms-center-logo-wrap {
+    width: 190px;
+    height: 46px;
+  }
+
 }
 
-/* =========================================
-   TABLET
-========================================= */
+/* ============================================================
+   39. TABLET
+============================================================ */
 
 @media (max-width: 992px) {
 
@@ -1674,6 +2375,7 @@
 
   .dms-hero-grid {
     grid-template-columns: 1fr;
+
     gap: 35px;
     padding: 55px 0;
   }
@@ -1697,11 +2399,13 @@
     margin: 0 auto;
   }
 
-  .dms-feature-grid {
+  .dms-feature-grid,
+  .dms-benefits-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .dms-about-grid {
+  .dms-about-grid,
+  .dms-control-grid {
     grid-template-columns: 1fr;
     gap: 30px;
   }
@@ -1712,6 +2416,10 @@
 
   .dms-brand-text span {
     font-size: 10px;
+  }
+
+  .dms-nav-links {
+    gap: 10px;
   }
 
   .dms-nav-links a {
@@ -1737,11 +2445,15 @@
     font-size: 12px;
   }
 
+  .dms-footer-grid {
+    gap: 28px;
+  }
+
 }
 
-/* =========================================
-   MOBILE
-========================================= */
+/* ============================================================
+   40. MOBILE HEADER AND TABLET SMALL
+============================================================ */
 
 @media (max-width: 768px) {
 
@@ -1751,8 +2463,10 @@
 
   .dms-nav {
     min-height: 65px;
+
     gap: 10px;
     flex-wrap: wrap;
+
     padding: 10px 0;
   }
 
@@ -1775,22 +2489,23 @@
     font-size: 10px;
   }
 
-  .dms-nav-links {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-
-    border-top: 1px solid rgba(168, 228, 255, 0.2);
-    padding-top: 7px;
+  .dms-center-logo-wrap {
+    width: 160px;
+    height: 38px;
   }
 
-  .dms-header .dms-navbar-login {
-    min-width: 70px;
-    height: 30px;
-    min-height: 30px;
-    max-height: 30px;
-    padding: 0 10px;
-    font-size: 12px;
+  .dms-nav-links {
+    order: 3;
+
+    width: 100%;
+    flex: 1 0 100%;
+
+    justify-content: center;
+    gap: 18px;
+
+    border-top: 1px solid rgba(168, 228, 255, 0.2);
+
+    padding-top: 7px;
   }
 
   .dms-hero-grid {
@@ -1811,7 +2526,8 @@
     padding: 48px 0;
   }
 
-  .dms-feature-grid {
+  .dms-feature-grid,
+  .dms-benefits-grid {
     grid-template-columns: 1fr;
     gap: 16px;
   }
@@ -1837,12 +2553,7 @@
     margin-bottom: 28px;
   }
 
-  .dms-footer-content {
-    justify-content: center;
-    text-align: center;
-  }
-
-  /* Mobile workflow tree */
+  /* Workflow mobile */
 
   .dms-workflow-tree-section {
     padding: 40px 0;
@@ -1854,6 +2565,7 @@
 
   .dms-tree-branch-grid {
     grid-template-columns: 1fr;
+
     gap: 22px;
 
     max-width: 380px;
@@ -1867,10 +2579,10 @@
   .dms-tree-branch {
     padding: 16px;
 
+    background: rgba(211, 231, 248, 0.5);
+
     border: 1px solid #bad1e5;
     border-radius: 14px;
-
-    background: rgba(211, 231, 248, 0.5);
   }
 
   .dms-tree-node {
@@ -1882,21 +2594,52 @@
   }
 
   .dms-tree-decision {
-    font-size: 14px;
     padding: 11px 18px;
+    font-size: 14px;
   }
 
-  .dms-workflow-tree-section .dms-section-heading {
-    margin-bottom: 24px;
+  /* Document control mobile */
+
+  .dms-control-panel {
+    padding: 22px;
+  }
+
+  /* Footer mobile */
+
+  .dms-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .dms-footer-about {
+    grid-column: 1 / -1;
+  }
+
+  .dms-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dms-back-to-top {
+    right: 15px;
+    bottom: 15px;
+  }
+
+  .dms-page section {
+    scroll-margin-top: 135px;
   }
 
 }
 
-/* =========================================
-   SMALL MOBILE
-========================================= */
+/* ============================================================
+   41. SMALL MOBILE
+============================================================ */
 
 @media (max-width: 480px) {
+
+  .dms-container {
+    width: calc(100% - 24px);
+  }
 
   .dms-brand {
     gap: 8px;
@@ -1907,20 +2650,25 @@
     font-size: 9px;
   }
 
+  .dms-center-logo-wrap {
+    width: 120px;
+    height: 32px;
+    border-radius: 6px;
+  }
+
   .dms-nav-links {
-    gap: 0;
     justify-content: space-between;
+    gap: 2px;
   }
 
   .dms-nav-links a {
-    padding: 7px;
+    padding: 7px 6px;
     font-size: 12px;
   }
 
   .dms-hero-actions {
     width: 100%;
-    flex-direction: row;
-    align-items: center;
+
     justify-content: center;
     gap: 10px;
   }
@@ -1928,8 +2676,9 @@
   .dms-hero-login,
   .dms-outline-btn {
     width: auto;
-    min-height: 36px;
-    padding: 7px 12px;
+    min-height: 38px;
+
+    padding: 8px 12px;
     font-size: 12px;
   }
 
@@ -1952,12 +2701,17 @@
   }
 
   .dms-drawing-live {
-    font-size: 8px;
     padding: 5px 7px;
+    font-size: 8px;
+  }
+
+  .dms-blueprint-bottom {
+    gap: 6px;
   }
 
   .dms-blueprint-bottom span {
     font-size: 8px;
+    letter-spacing: 0.3px;
   }
 
   .dms-blueprint-bottom strong {
@@ -2006,13 +2760,95 @@
     font-size: 13px;
   }
 
+  .dms-faq-question {
+    padding: 15px;
+    font-size: 14px;
+  }
+
+  .dms-faq-answer {
+    padding: 12px 15px 16px;
+  }
+
+  .dms-faq-answer p {
+    font-size: 14px;
+  }
+
+  .dms-control-item {
+    gap: 10px;
+  }
+
+  .dms-control-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .dms-control-item h4 {
+    font-size: 14px;
+  }
+
+  .dms-control-item p {
+    font-size: 12px;
+  }
+
+  .dms-footer {
+    padding: 35px 0 18px;
+  }
+
+  .dms-footer-grid {
+    gap: 22px;
+  }
+
+  .dms-footer-links a {
+    font-size: 13px;
+  }
+
+  .dms-footer-links h3 {
+    font-size: 16px;
+  }
+
 }
 
-/* =========================================
-   ACCESSIBILITY
-========================================= */
+/* ============================================================
+   42. VERY SMALL MOBILE
+============================================================ */
 
-.dms-page a:focus-visible {
+@media (max-width: 360px) {
+
+  .dms-center-logo-wrap {
+    width: 95px;
+    height: 28px;
+  }
+
+  .dms-brand-text strong {
+    font-size: 16px;
+  }
+
+  .dms-brand-text span {
+    font-size: 8px;
+  }
+
+  .dms-brand-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .dms-nav-links a {
+    font-size: 11px;
+    padding: 6px 4px;
+  }
+
+  .dms-hero-content h1 {
+    font-size: 32px;
+  }
+
+}
+
+/* ============================================================
+   43. ACCESSIBILITY
+============================================================ */
+
+.dms-page a:focus-visible,
+.dms-page button:focus-visible {
   outline: 3px solid #29b6e8;
   outline-offset: 4px;
 }
@@ -2025,39 +2861,11 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 
 }
 
-.dms-center-logo-wrap {
-  background: #ffffff;
-  border-radius: 8px;
-  padding: 0;
-  height: 48px;
-  width: 215px;            /* trims the extra white space on the left & right */
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-.dms-center-logo {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  transform: scale(2.85);  /* keeps the logo filling the narrower box cleanly */
-  display: block;
-  filter: contrast(1.18) saturate(1.12); /* boosts sharpness & teal clarity */
-  mix-blend-mode: normal;
-  clip-path: inset(0 8% 0 8%);
-}
-
-@media (max-width: 900px) {
-  .dms-center-logo-wrap {
-    display: none;
-  }
-}
+/* ============================================================
+   END OF RPPL DMS COMPLETE LANDING CSS
+============================================================ */
